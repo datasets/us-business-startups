@@ -1,0 +1,1008 @@
+{
+  "name": "us-business-startups",
+  "title": "US Business Startups, Closures and Jobs since 1978",
+  "description": "New firms made up 1 in 7 US businesses in 1978 but only 1 in 11 in 2023. How many US businesses with employees started and closed, and the jobs they created and cut, every year since 1978: nationwide, by age of firm and by state.",
+  "keywords": [
+    "US business startups per year",
+    "business closures by year",
+    "how many businesses start each year",
+    "startup rate by state",
+    "job creation and destruction",
+    "new business statistics",
+    "firm age",
+    "small business data",
+    "business dynamics statistics"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: work of the US federal government (17 U.S.C. 105). Please credit the US Census Bureau.",
+      "path": "https://www.law.cornell.edu/uscode/text/17/105"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, Business Dynamics Statistics, time series tables, 2023 release (September 2025)",
+      "path": "https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/"
+    },
+    {
+      "title": "US Census Bureau, Business Dynamics Statistics methodology",
+      "path": "https://www.census.gov/programs-surveys/bds/documentation/methodology.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "us": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 46
+        },
+        "by-firm-age": {
+          "key": [
+            "year",
+            "firm_age"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 552
+        },
+        "by-state": {
+          "key": [
+            "year",
+            "state"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 2346
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "us",
+      "path": "data/us.csv",
+      "title": "US firms, startups, closures and jobs created and lost, by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year ending in mid-March: 2021 covers March 2020 to March 2021."
+          },
+          {
+            "name": "startups",
+            "type": "integer",
+            "description": "New firms: firms aged 0, whose establishments all opened in the 12 months to March."
+          },
+          {
+            "name": "startup_share",
+            "type": "number",
+            "description": "New firms as a percentage of all firms. Calculated by DataHub."
+          },
+          {
+            "name": "startup_net_jobs",
+            "type": "integer",
+            "description": "Jobs at new firms, counted as net jobs. A new firm starts from zero, so this can only be positive."
+          },
+          {
+            "name": "older_firms_net_jobs",
+            "type": "integer",
+            "description": "Net jobs at all other firms, one year old or more, including those that closed: net_jobs minus startup_net_jobs. Calculated by DataHub."
+          },
+          {
+            "name": "firms",
+            "type": "integer",
+            "description": "Firms with paid employees in March (Census code: firms). A firm is a whole company, however many sites it has."
+          },
+          {
+            "name": "establishments",
+            "type": "integer",
+            "description": "Establishments: single workplaces such as a shop, office or factory (Census code: estabs)."
+          },
+          {
+            "name": "jobs",
+            "type": "integer",
+            "description": "People on the payroll, full-time and part-time, in the pay period including 12 March (Census code: emp)."
+          },
+          {
+            "name": "average_jobs",
+            "type": "integer",
+            "description": "Average of jobs this March and last March; the base for the job rates (Census code: denom)."
+          },
+          {
+            "name": "establishments_opened",
+            "type": "integer",
+            "description": "Establishments that opened in the 12 months to March (Census code: estabs_entry)."
+          },
+          {
+            "name": "establishment_opening_rate",
+            "type": "number",
+            "description": "Establishments opened per 100 establishments, using the average of this March and last March (Census code: estabs_entry_rate)."
+          },
+          {
+            "name": "establishments_closed",
+            "type": "integer",
+            "description": "Establishments that closed in the 12 months to March (Census code: estabs_exit)."
+          },
+          {
+            "name": "establishment_closing_rate",
+            "type": "number",
+            "description": "Establishments closed per 100 establishments, using the average of this March and last March (Census code: estabs_exit_rate)."
+          },
+          {
+            "name": "jobs_created",
+            "type": "integer",
+            "description": "Jobs added in the 12 months to March by establishments that opened or grew (Census code: job_creation)."
+          },
+          {
+            "name": "jobs_created_by_openings",
+            "type": "integer",
+            "description": "Jobs created by establishments that opened (Census code: job_creation_births)."
+          },
+          {
+            "name": "jobs_created_by_expansions",
+            "type": "integer",
+            "description": "Jobs created by existing establishments that grew (Census code: job_creation_continuers)."
+          },
+          {
+            "name": "openings_job_creation_rate",
+            "type": "number",
+            "description": "Jobs created by openings per 100 average jobs (Census code: job_creation_rate_births)."
+          },
+          {
+            "name": "job_creation_rate",
+            "type": "number",
+            "description": "Jobs created per 100 average jobs (Census code: job_creation_rate)."
+          },
+          {
+            "name": "jobs_lost",
+            "type": "integer",
+            "description": "Jobs cut in the 12 months to March by establishments that closed or shrank (Census code: job_destruction)."
+          },
+          {
+            "name": "jobs_lost_to_closings",
+            "type": "integer",
+            "description": "Jobs lost at establishments that closed (Census code: job_destruction_deaths)."
+          },
+          {
+            "name": "jobs_lost_to_contractions",
+            "type": "integer",
+            "description": "Jobs lost at establishments that shrank but stayed open (Census code: job_destruction_continuers)."
+          },
+          {
+            "name": "closings_job_loss_rate",
+            "type": "number",
+            "description": "Jobs lost to closings per 100 average jobs (Census code: job_destruction_rate_deaths)."
+          },
+          {
+            "name": "job_loss_rate",
+            "type": "number",
+            "description": "Jobs lost per 100 average jobs (Census code: job_destruction_rate)."
+          },
+          {
+            "name": "net_jobs",
+            "type": "integer",
+            "description": "Jobs created minus jobs lost (Census code: net_job_creation)."
+          },
+          {
+            "name": "net_job_rate",
+            "type": "number",
+            "description": "Net jobs per 100 average jobs (Census code: net_job_creation_rate)."
+          },
+          {
+            "name": "job_reallocation_rate",
+            "type": "number",
+            "description": "Jobs moving between establishments beyond what the net change needs: creation rate plus loss rate minus the size of the net rate (Census code: reallocation_rate)."
+          },
+          {
+            "name": "firms_closed",
+            "type": "integer",
+            "description": "Firms that shut down completely, with every establishment closed, in the 12 months to March (Census code: firmdeath_firms). The latest year is usually revised down later."
+          },
+          {
+            "name": "firms_closed_establishments",
+            "type": "integer",
+            "description": "Establishments that belonged to the firms that closed (Census code: firmdeath_estabs)."
+          },
+          {
+            "name": "firms_closed_jobs",
+            "type": "integer",
+            "description": "Jobs at the firms that closed (Census code: firmdeath_emp)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "by-firm-age",
+      "path": "data/by-firm-age.csv",
+      "title": "The same measures by age of firm, by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "firm_age"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year ending in mid-March: 2021 covers March 2020 to March 2021."
+          },
+          {
+            "name": "firm_age",
+            "type": "string",
+            "description": "Age of the firm in years: 0 (a new firm), 1, 2, 3, 4, 5, then bands. 'Started before 1977' means the firm was already there when the records begin, so its age is unknown."
+          },
+          {
+            "name": "firms",
+            "type": "integer",
+            "description": "Firms with paid employees in March (Census code: firms). A firm is a whole company, however many sites it has."
+          },
+          {
+            "name": "establishments",
+            "type": "integer",
+            "description": "Establishments: single workplaces such as a shop, office or factory (Census code: estabs)."
+          },
+          {
+            "name": "jobs",
+            "type": "integer",
+            "description": "People on the payroll, full-time and part-time, in the pay period including 12 March (Census code: emp)."
+          },
+          {
+            "name": "average_jobs",
+            "type": "integer",
+            "description": "Average of jobs this March and last March; the base for the job rates (Census code: denom)."
+          },
+          {
+            "name": "establishments_opened",
+            "type": "integer",
+            "description": "Establishments that opened in the 12 months to March (Census code: estabs_entry)."
+          },
+          {
+            "name": "establishment_opening_rate",
+            "type": "number",
+            "description": "Establishments opened per 100 establishments, using the average of this March and last March (Census code: estabs_entry_rate)."
+          },
+          {
+            "name": "establishments_closed",
+            "type": "integer",
+            "description": "Establishments that closed in the 12 months to March (Census code: estabs_exit)."
+          },
+          {
+            "name": "establishment_closing_rate",
+            "type": "number",
+            "description": "Establishments closed per 100 establishments, using the average of this March and last March (Census code: estabs_exit_rate)."
+          },
+          {
+            "name": "jobs_created",
+            "type": "integer",
+            "description": "Jobs added in the 12 months to March by establishments that opened or grew (Census code: job_creation)."
+          },
+          {
+            "name": "jobs_created_by_openings",
+            "type": "integer",
+            "description": "Jobs created by establishments that opened (Census code: job_creation_births)."
+          },
+          {
+            "name": "jobs_created_by_expansions",
+            "type": "integer",
+            "description": "Jobs created by existing establishments that grew (Census code: job_creation_continuers)."
+          },
+          {
+            "name": "openings_job_creation_rate",
+            "type": "number",
+            "description": "Jobs created by openings per 100 average jobs (Census code: job_creation_rate_births)."
+          },
+          {
+            "name": "job_creation_rate",
+            "type": "number",
+            "description": "Jobs created per 100 average jobs (Census code: job_creation_rate)."
+          },
+          {
+            "name": "jobs_lost",
+            "type": "integer",
+            "description": "Jobs cut in the 12 months to March by establishments that closed or shrank (Census code: job_destruction)."
+          },
+          {
+            "name": "jobs_lost_to_closings",
+            "type": "integer",
+            "description": "Jobs lost at establishments that closed (Census code: job_destruction_deaths)."
+          },
+          {
+            "name": "jobs_lost_to_contractions",
+            "type": "integer",
+            "description": "Jobs lost at establishments that shrank but stayed open (Census code: job_destruction_continuers)."
+          },
+          {
+            "name": "closings_job_loss_rate",
+            "type": "number",
+            "description": "Jobs lost to closings per 100 average jobs (Census code: job_destruction_rate_deaths)."
+          },
+          {
+            "name": "job_loss_rate",
+            "type": "number",
+            "description": "Jobs lost per 100 average jobs (Census code: job_destruction_rate)."
+          },
+          {
+            "name": "net_jobs",
+            "type": "integer",
+            "description": "Jobs created minus jobs lost (Census code: net_job_creation)."
+          },
+          {
+            "name": "net_job_rate",
+            "type": "number",
+            "description": "Net jobs per 100 average jobs (Census code: net_job_creation_rate)."
+          },
+          {
+            "name": "job_reallocation_rate",
+            "type": "number",
+            "description": "Jobs moving between establishments beyond what the net change needs: creation rate plus loss rate minus the size of the net rate (Census code: reallocation_rate)."
+          },
+          {
+            "name": "firms_closed",
+            "type": "integer",
+            "description": "Firms that shut down completely, with every establishment closed, in the 12 months to March (Census code: firmdeath_firms). The latest year is usually revised down later."
+          },
+          {
+            "name": "firms_closed_establishments",
+            "type": "integer",
+            "description": "Establishments that belonged to the firms that closed (Census code: firmdeath_estabs)."
+          },
+          {
+            "name": "firms_closed_jobs",
+            "type": "integer",
+            "description": "Jobs at the firms that closed (Census code: firmdeath_emp)."
+          },
+          {
+            "name": "missing_code",
+            "type": "string",
+            "description": "Why cells in this row are blank, using Census codes. X: no such figure can exist, because the age group was not observable yet in the early years, or because new firms cannot have closed. D: hidden because fewer than three firms. S: hidden for data quality. N: rate cannot be calculated."
+          }
+        ]
+      }
+    },
+    {
+      "name": "by-state",
+      "path": "data/by-state.csv",
+      "title": "The same measures by state, with startups, by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year ending in mid-March: 2021 covers March 2020 to March 2021."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State name, or District of Columbia."
+          },
+          {
+            "name": "state_fips",
+            "type": "string",
+            "description": "Two-digit Census (FIPS) state code."
+          },
+          {
+            "name": "startups",
+            "type": "integer",
+            "description": "New firms: firms aged 0, whose establishments all opened in the 12 months to March. A firm that opens in two states counts once in each."
+          },
+          {
+            "name": "startup_share",
+            "type": "number",
+            "description": "New firms as a percentage of all firms. Calculated by DataHub."
+          },
+          {
+            "name": "startup_net_jobs",
+            "type": "integer",
+            "description": "Jobs at new firms, counted as net jobs. A new firm starts from zero, so this can only be positive."
+          },
+          {
+            "name": "older_firms_net_jobs",
+            "type": "integer",
+            "description": "Net jobs at all other firms, one year old or more, including those that closed: net_jobs minus startup_net_jobs. Calculated by DataHub."
+          },
+          {
+            "name": "firms",
+            "type": "integer",
+            "description": "Firms with paid employees in March (Census code: firms). A firm is a whole company, however many sites it has."
+          },
+          {
+            "name": "establishments",
+            "type": "integer",
+            "description": "Establishments: single workplaces such as a shop, office or factory (Census code: estabs)."
+          },
+          {
+            "name": "jobs",
+            "type": "integer",
+            "description": "People on the payroll, full-time and part-time, in the pay period including 12 March (Census code: emp)."
+          },
+          {
+            "name": "average_jobs",
+            "type": "integer",
+            "description": "Average of jobs this March and last March; the base for the job rates (Census code: denom)."
+          },
+          {
+            "name": "establishments_opened",
+            "type": "integer",
+            "description": "Establishments that opened in the 12 months to March (Census code: estabs_entry)."
+          },
+          {
+            "name": "establishment_opening_rate",
+            "type": "number",
+            "description": "Establishments opened per 100 establishments, using the average of this March and last March (Census code: estabs_entry_rate)."
+          },
+          {
+            "name": "establishments_closed",
+            "type": "integer",
+            "description": "Establishments that closed in the 12 months to March (Census code: estabs_exit)."
+          },
+          {
+            "name": "establishment_closing_rate",
+            "type": "number",
+            "description": "Establishments closed per 100 establishments, using the average of this March and last March (Census code: estabs_exit_rate)."
+          },
+          {
+            "name": "jobs_created",
+            "type": "integer",
+            "description": "Jobs added in the 12 months to March by establishments that opened or grew (Census code: job_creation)."
+          },
+          {
+            "name": "jobs_created_by_openings",
+            "type": "integer",
+            "description": "Jobs created by establishments that opened (Census code: job_creation_births)."
+          },
+          {
+            "name": "jobs_created_by_expansions",
+            "type": "integer",
+            "description": "Jobs created by existing establishments that grew (Census code: job_creation_continuers)."
+          },
+          {
+            "name": "openings_job_creation_rate",
+            "type": "number",
+            "description": "Jobs created by openings per 100 average jobs (Census code: job_creation_rate_births)."
+          },
+          {
+            "name": "job_creation_rate",
+            "type": "number",
+            "description": "Jobs created per 100 average jobs (Census code: job_creation_rate)."
+          },
+          {
+            "name": "jobs_lost",
+            "type": "integer",
+            "description": "Jobs cut in the 12 months to March by establishments that closed or shrank (Census code: job_destruction)."
+          },
+          {
+            "name": "jobs_lost_to_closings",
+            "type": "integer",
+            "description": "Jobs lost at establishments that closed (Census code: job_destruction_deaths)."
+          },
+          {
+            "name": "jobs_lost_to_contractions",
+            "type": "integer",
+            "description": "Jobs lost at establishments that shrank but stayed open (Census code: job_destruction_continuers)."
+          },
+          {
+            "name": "closings_job_loss_rate",
+            "type": "number",
+            "description": "Jobs lost to closings per 100 average jobs (Census code: job_destruction_rate_deaths)."
+          },
+          {
+            "name": "job_loss_rate",
+            "type": "number",
+            "description": "Jobs lost per 100 average jobs (Census code: job_destruction_rate)."
+          },
+          {
+            "name": "net_jobs",
+            "type": "integer",
+            "description": "Jobs created minus jobs lost (Census code: net_job_creation)."
+          },
+          {
+            "name": "net_job_rate",
+            "type": "number",
+            "description": "Net jobs per 100 average jobs (Census code: net_job_creation_rate)."
+          },
+          {
+            "name": "job_reallocation_rate",
+            "type": "number",
+            "description": "Jobs moving between establishments beyond what the net change needs: creation rate plus loss rate minus the size of the net rate (Census code: reallocation_rate)."
+          },
+          {
+            "name": "firms_closed",
+            "type": "integer",
+            "description": "Firms that shut down completely, with every establishment closed, in the 12 months to March (Census code: firmdeath_firms). The latest year is usually revised down later."
+          },
+          {
+            "name": "firms_closed_establishments",
+            "type": "integer",
+            "description": "Establishments that belonged to the firms that closed (Census code: firmdeath_estabs)."
+          },
+          {
+            "name": "firms_closed_jobs",
+            "type": "integer",
+            "description": "Jobs at the firms that closed (Census code: firmdeath_emp)."
+          },
+          {
+            "name": "missing_code",
+            "type": "string",
+            "description": "Why cells in this row are blank, using Census codes. S: hidden for data quality. D: hidden because fewer than three firms. X: no such figure can exist. N: rate cannot be calculated."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "startup-share",
+      "title": "New firms were 14% of US businesses in 1978 and 9% in 2023",
+      "description": "Firms less than a year old as a share of all US firms with employees. The low point was 2010, after the financial crisis.",
+      "resources": [
+        "us"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.startup_share)",
+            "as": "v"
+          },
+          {
+            "calculate": "toNumber(datum.startups)",
+            "as": "n"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 1978,
+              "nice": false
+            },
+            "axis": {
+              "title": "Year to March",
+              "format": "d",
+              "tickCount": 9,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                16
+              ]
+            },
+            "axis": {
+              "title": "New firms (% of all firms)",
+              "tickCount": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year to March",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "New firms (% of all firms)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "n",
+                  "title": "New firms",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == 1978"
+              },
+              {
+                "calculate": "format(datum.v, '.1f') + '% in ' + datum.yr",
+                "as": "label"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 50,
+                  "color": "#111827",
+                  "opacity": 1
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "left",
+                  "dx": 8,
+                  "dy": -10,
+                  "fontSize": 13,
+                  "fontWeight": "bold",
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "field": "label"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == 2010"
+              },
+              {
+                "calculate": "format(datum.v, '.1f') + '% in ' + datum.yr",
+                "as": "label"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 50,
+                  "color": "#111827",
+                  "opacity": 1
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "dx": 0,
+                  "dy": 20,
+                  "fontSize": 13,
+                  "fontWeight": "bold",
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "field": "label"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.last"
+              },
+              {
+                "calculate": "format(datum.v, '.1f') + '% in ' + datum.yr",
+                "as": "label"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 50,
+                  "color": "#111827",
+                  "opacity": 1
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": 0,
+                  "dy": -22,
+                  "fontSize": 13,
+                  "fontWeight": "bold",
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "field": "label"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "net-jobs",
+      "title": "New firms add 2 to 3 million US jobs a year; existing firms lost jobs in 32 of 46 years",
+      "description": "Jobs created minus jobs lost in the year to March, at new firms and at all other firms. A new firm can only add jobs in its first year, so later losses and closures show in the grey bars.",
+      "resources": [
+        "us"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.startup_net_jobs) / 1e6",
+            "as": "new"
+          },
+          {
+            "calculate": "toNumber(datum.older_firms_net_jobs) / 1e6",
+            "as": "old"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 1977,
+              "nice": false
+            },
+            "axis": {
+              "title": "Year to March",
+              "format": "d",
+              "tickCount": 9,
+              "grid": false,
+              "offset": 4
+            }
+          },
+          "y": {
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                -10,
+                6
+              ]
+            },
+            "axis": {
+              "title": "Net jobs added (millions)",
+              "tickCount": 8
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "size": 10
+            },
+            "encoding": {
+              "y": {
+                "field": "old",
+                "type": "quantitative"
+              },
+              "y2": {
+                "datum": 0
+              },
+              "color": {
+                "datum": "Firms already in business",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "New firms",
+                    "Firms already in business"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "title": null,
+                  "symbolType": "square"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year to March",
+                  "format": "d"
+                },
+                {
+                  "field": "new",
+                  "title": "New firms (millions of jobs)",
+                  "format": "+.1f"
+                },
+                {
+                  "field": "old",
+                  "title": "Firms already in business (millions of jobs)",
+                  "format": "+.1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#4b5563",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "x": null,
+              "y": {
+                "datum": 0
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4
+            },
+            "encoding": {
+              "y": {
+                "field": "new",
+                "type": "quantitative"
+              },
+              "color": {
+                "datum": "New firms",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "New firms",
+                    "Firms already in business"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "title": null,
+                  "symbolType": "square"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year to March",
+                  "format": "d"
+                },
+                {
+                  "field": "new",
+                  "title": "New firms (millions of jobs)",
+                  "format": "+.1f"
+                },
+                {
+                  "field": "old",
+                  "title": "Firms already in business (millions of jobs)",
+                  "format": "+.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2009"
+              },
+              {
+                "calculate": "replace(format(datum.old, '+.1f'), '-', '−') + ' million in ' + datum.yr",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": 14,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "old",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2021"
+              },
+              {
+                "calculate": "replace(format(datum.old, '+.1f'), '-', '−') + ' million in ' + datum.yr",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 30,
+              "dy": 14,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "old",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
