@@ -1,7 +1,7 @@
 {
   "name": "us-business-startups",
   "title": "US Business Startups, Closures and Jobs since 1978",
-  "description": "New firms made up 1 in 7 US businesses in 1978 but only 1 in 11 in 2023. How many US businesses with employees started and closed, and the jobs they created and cut, every year since 1978: nationwide, by age of firm and by state.",
+  "description": "New firms made up 1 in 8 US businesses with employees in 1979 but only 1 in 11 in 2023. How many started and closed, and the jobs they created and cut, every year since 1978: nationwide, by age of firm and by state.",
   "keywords": [
     "US business startups per year",
     "business closures by year",
@@ -553,8 +553,8 @@
   "views": [
     {
       "name": "startup-share",
-      "title": "New firms were 14% of US businesses in 1978 and 9% in 2023",
-      "description": "Firms less than a year old as a share of all US firms with employees. The low point was 2010, after the financial crisis.",
+      "title": "New firms were 13% of US businesses with employees in 1979 and 9% in 2023",
+      "description": "Firms less than a year old as a share of all US firms with employees. The low point was 2010, after the financial crisis. 1978 is left out because older firms were counted as new that year.",
       "resources": [
         "us"
       ],
@@ -574,6 +574,9 @@
           {
             "calculate": "toNumber(datum.startups)",
             "as": "n"
+          },
+          {
+            "filter": "datum.yr >= 1979"
           }
         ],
         "encoding": {
@@ -581,7 +584,7 @@
             "field": "yr",
             "type": "quantitative",
             "scale": {
-              "domainMin": 1978,
+              "domainMin": 1979,
               "nice": false
             },
             "axis": {
@@ -645,7 +648,7 @@
                 ]
               },
               {
-                "filter": "datum.yr == 1978"
+                "filter": "datum.yr == 1979"
               },
               {
                 "calculate": "format(datum.v, '.1f') + '% in ' + datum.yr",
@@ -779,7 +782,7 @@
     },
     {
       "name": "net-jobs",
-      "title": "New firms add 2 to 3 million US jobs a year; existing firms lost jobs in 32 of 46 years",
+      "title": "New firms add over 2 million US jobs a year; in most years existing firms cut more than they add",
       "description": "Jobs created minus jobs lost in the year to March, at new firms and at all other firms. A new firm can only add jobs in its first year, so later losses and closures show in the grey bars.",
       "resources": [
         "us"
