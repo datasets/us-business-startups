@@ -670,7 +670,7 @@
                   "type": "text",
                   "align": "left",
                   "dx": 8,
-                  "dy": -10,
+                  "dy": -26,
                   "fontSize": 13,
                   "fontWeight": "bold",
                   "color": "#111827"
