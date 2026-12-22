@@ -554,7 +554,7 @@
     {
       "name": "startup-share",
       "title": "New firms were 13% of US businesses with employees in 1979 and 9% in 2023",
-      "description": "Firms less than a year old as a share of all US firms with employees. The low point was 2010, after the financial crisis. 1978 is left out because older firms were counted as new that year.",
+      "description": "Firms less than a year old as a share of all US firms with employees. The low point was 2010, after the financial crisis. 1978 is left out because some older firms were probably counted as new that year.",
       "resources": [
         "us"
       ],
