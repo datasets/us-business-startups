@@ -798,29 +798,14 @@
           },
           {
             "calculate": "toNumber(datum.startup_net_jobs) / 1e6",
-            "as": "new"
+            "as": "new_m"
           },
           {
             "calculate": "toNumber(datum.older_firms_net_jobs) / 1e6",
-            "as": "old"
+            "as": "old_m"
           }
         ],
         "encoding": {
-          "x": {
-            "field": "yr",
-            "type": "quantitative",
-            "scale": {
-              "domainMin": 1977,
-              "nice": false
-            },
-            "axis": {
-              "title": "Year to March",
-              "format": "d",
-              "tickCount": 9,
-              "grid": false,
-              "offset": 4
-            }
-          },
           "y": {
             "type": "quantitative",
             "scale": {
@@ -843,11 +828,8 @@
             },
             "encoding": {
               "y": {
-                "field": "old",
+                "field": "old_m",
                 "type": "quantitative"
-              },
-              "y2": {
-                "datum": 0
               },
               "color": {
                 "datum": "Firms already in business",
@@ -875,16 +857,31 @@
                   "format": "d"
                 },
                 {
-                  "field": "new",
+                  "field": "new_m",
                   "title": "New firms (millions of jobs)",
                   "format": "+.1f"
                 },
                 {
-                  "field": "old",
+                  "field": "old_m",
                   "title": "Firms already in business (millions of jobs)",
                   "format": "+.1f"
                 }
-              ]
+              ],
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 1977,
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Year to March",
+                  "format": "d",
+                  "tickCount": 9,
+                  "grid": false,
+                  "offset": 4
+                }
+              }
             }
           },
           {
@@ -894,7 +891,6 @@
               "strokeWidth": 1
             },
             "encoding": {
-              "x": null,
               "y": {
                 "datum": 0
               }
@@ -907,7 +903,7 @@
             },
             "encoding": {
               "y": {
-                "field": "new",
+                "field": "new_m",
                 "type": "quantitative"
               },
               "color": {
@@ -936,16 +932,20 @@
                   "format": "d"
                 },
                 {
-                  "field": "new",
+                  "field": "new_m",
                   "title": "New firms (millions of jobs)",
                   "format": "+.1f"
                 },
                 {
-                  "field": "old",
+                  "field": "old_m",
                   "title": "Firms already in business (millions of jobs)",
                   "format": "+.1f"
                 }
-              ]
+              ],
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              }
             }
           },
           {
@@ -954,7 +954,7 @@
                 "filter": "datum.yr == 2009"
               },
               {
-                "calculate": "replace(format(datum.old, '+.1f'), '-', '−') + ' million in ' + datum.yr",
+                "calculate": "replace(format(datum.old_m, '+.1f'), '-', '−') + ' million in ' + datum.yr",
                 "as": "label"
               }
             ],
@@ -968,11 +968,15 @@
             },
             "encoding": {
               "y": {
-                "field": "old",
+                "field": "old_m",
                 "type": "quantitative"
               },
               "text": {
                 "field": "label"
+              },
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
               }
             }
           },
@@ -982,7 +986,7 @@
                 "filter": "datum.yr == 2021"
               },
               {
-                "calculate": "replace(format(datum.old, '+.1f'), '-', '−') + ' million in ' + datum.yr",
+                "calculate": "replace(format(datum.old_m, '+.1f'), '-', '−') + ' million in ' + datum.yr",
                 "as": "label"
               }
             ],
@@ -996,11 +1000,15 @@
             },
             "encoding": {
               "y": {
-                "field": "old",
+                "field": "old_m",
                 "type": "quantitative"
               },
               "text": {
                 "field": "label"
+              },
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
               }
             }
           }
